@@ -1,0 +1,97 @@
+sid,sentence,raw_output,seconds
+f0003,"Prior to changing direction, the van cuts its speed.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",6.9
+f0011,"Ahead of coming to rest, the car eases off.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",6.9
+f0021,The vehicle first gains speed; next it rounds a corner.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",6.9
+t0015,A vehicle swings left prior to gaining speed.,"{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",6.9
+t0020,A vehicle changes direction prior to becoming stationary.,"{""events"": {""e1"": ""TURN"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",6.9
+t0028,A vehicle loses speed prior to rounding a corner.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",6.9
+t0032,A vehicle eases off prior to swinging left.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""SWING_LEFT""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",6.9
+t0045,A vehicle loses speed prior to coming to rest.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",6.9
+t0049,A vehicle eases off prior to coming to a standstill.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",6.9
+t0075,A vehicle builds up speed prior to coming to rest.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",6.9
+t0084,A vehicle comes to a standstill prior to changing direction.,"{""events"": {""e1"": ""STOP"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",6.9
+t0089,A vehicle becomes stationary prior to swinging left.,"{""events"": {""e1"": ""STOP"", ""e2"": ""TURN_LEFT""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",6.9
+t0093,A vehicle comes to a standstill prior to losing speed.,"{""events"": {""e1"": ""STOP"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",6.9
+t0096,A vehicle becomes stationary prior to losing speed.,"{""events"": {""e1"": ""STOP"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",6.9
+t0097,A vehicle becomes stationary prior to easing off.,"{""events"": {""e1"": ""STOP"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",6.9
+t0120,"Prior to rounding a corner, a vehicle gains speed.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",6.9
+t0122,"Prior to rounding a corner, a vehicle increases its speed.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.4
+t0133,"Prior to swinging left, a vehicle comes to a standstill.","{""events"": {""e1"": ""STOP"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.4
+t0134,"Prior to swinging left, a vehicle becomes stationary.","{""events"": {""e1"": ""STOP"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.4
+t0144,"Prior to losing speed, a vehicle gains speed.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.4
+t0156,"Prior to easing off, a vehicle comes to rest.","{""events"": {""e1"": ""STOP"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.4
+t0183,"Prior to building up speed, a vehicle comes to rest.","{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.4
+t0186,"Prior to increasing its speed, a vehicle comes to rest.","{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.4
+t0187,"Prior to increasing its speed, a vehicle comes to a standstill.","{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.4
+t0188,"Prior to increasing its speed, a vehicle becomes stationary.","{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.4
+t0199,"Prior to coming to rest, a vehicle eases off.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.4
+t0213,"Prior to becoming stationary, a vehicle gains speed.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.4
+t0233,"Once a vehicle has swung left, it increases its speed.","{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.4
+t0235,"Once a vehicle has changed direction, it comes to a standstill.","{""events"": {""e1"": ""TURN"", ""e2"": ""STOP""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.4
+t0236,"Once a vehicle has changed direction, it becomes stationary.","{""events"": {""e1"": ""TURN"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.4
+t0239,"Once a vehicle has rounded a corner, it becomes stationary.","{""events"": {""e1"": ""TURN"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.4
+t0243,"Once a vehicle has lost speed, it changes direction.","{""events"": {""e1"": ""DECELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.4
+t0250,"Once a vehicle has cut its speed, it rounds a corner.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0256,"Once a vehicle has eased off, it builds up speed.","{""events"": {""e1"": ""DECELERATE"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.1
+t0267,"Once a vehicle has cut its speed, it comes to rest.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0317,"Once a vehicle has come to rest, it increases its speed.","{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.1
+t0321,"Once a vehicle has become stationary, it gains speed.","{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.1
+t0325,A vehicle changes direction once it has eased off.,"{""events"": {""e1"": ""DECELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0331,A vehicle swings left once it has eased off.,"{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0332,A vehicle swings left once it has cut its speed.,"{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0335,A vehicle changes direction once it has increased its speed.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0336,A vehicle rounds a corner once it has gained speed.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0338,A vehicle rounds a corner once it has increased its speed.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0342,A vehicle changes direction once it has come to rest.,"{""events"": {""e1"": ""STOP"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e2"", ""e1""]}}",3.1
+t0353,A vehicle loses speed once it has swung left.,"{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0361,A vehicle loses speed once it has built up speed.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0366,A vehicle cuts its speed once it has gained speed.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0380,A vehicle gains speed once it has swung left.,"{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.1
+t0386,A vehicle increases its speed once it has swung left.,"{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.7
+t0398,A vehicle gains speed once it has become stationary.,"{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.7
+t0402,A vehicle increases its speed once it has come to rest.,"{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.7
+t0417,A vehicle comes to a standstill once it has lost speed.,"{""events"": {""e1"": ""STOP"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.7
+t0440,"Following swinging left, a vehicle cuts its speed.","{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.7
+t0452,"Following changing direction, a vehicle becomes stationary.","{""events"": {""e1"": ""TURN"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.7
+t0460,"Following losing speed, a vehicle rounds a corner.","{""events"": {""e1"": ""DECELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.7
+t0469,"Following losing speed, a vehicle builds up speed.","{""events"": {""e1"": ""DECELERATE"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.7
+t0476,"Following cutting its speed, a vehicle increases its speed.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.7
+t0478,"Following losing speed, a vehicle comes to a standstill.","{""events"": {""e1"": ""DECELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.7
+t0481,"Following easing off, a vehicle comes to a standstill.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.7
+t0482,"Following easing off, a vehicle becomes stationary.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.7
+t0486,"Following gaining speed, a vehicle changes direction.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.7
+t0487,"Following gaining speed, a vehicle rounds a corner.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.7
+t0495,"Following gaining speed, a vehicle loses speed.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.7
+t0497,"Following gaining speed, a vehicle cuts its speed.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.7
+t0508,"Following building up speed, a vehicle comes to a standstill.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0522,"Following coming to rest, a vehicle loses speed.","{""events"": {""e1"": ""STOP"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.1
+t0531,"Following coming to rest, a vehicle gains speed.","{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.1
+t0535,"Following coming to a standstill, a vehicle builds up speed.","{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.1
+t0550,A vehicle changes direction following building up speed.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0562,A vehicle rounds a corner following coming to a standstill.,"{""events"": {""e1"": ""STOP"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.1
+t0576,A vehicle loses speed following gaining speed.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0584,A vehicle cuts its speed following increasing its speed.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0586,A vehicle loses speed following coming to a standstill.,"{""events"": {""e1"": ""STOP"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.1
+t0606,A vehicle builds up speed following losing speed.,"{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.1
+t0638,A vehicle becomes stationary following cutting its speed.,"{""events"": {""e1"": ""STOP"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e2"", ""e1""]}}",3.1
+t0647,A vehicle becomes stationary following increasing its speed.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0652,"A vehicle rounds a corner, then eases off.","{""events"": {""e1"": ""TURN"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0654,"A vehicle swings left, then loses speed.","{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0658,"A vehicle changes direction, then builds up speed.","{""events"": {""e1"": ""TURN"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0666,"A vehicle changes direction, then comes to rest.","{""events"": {""e1"": ""TURN"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0668,"A vehicle changes direction, then becomes stationary.","{""events"": {""e1"": ""TURN"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0683,"A vehicle cuts its speed, then swings left.","{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0703,"A vehicle gains speed, then rounds a corner.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0721,"A vehicle gains speed, then comes to a standstill.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0724,"A vehicle builds up speed, then comes to a standstill.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""STOP""}, ""relation"": {""op"": ""THEN"", ""args"": [""e1"", ""e2""]}}",3.1
+t0756,A vehicle loses speed in the middle of changing direction.,"{""events"": {""e1"": ""DECELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0762,A vehicle cuts its speed in the middle of changing direction.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0773,A vehicle swings left in the middle of cutting its speed.,"{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0792,"In the middle of losing speed, a vehicle changes direction.","{""events"": {""e1"": ""DECELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0795,"In the middle of easing off, a vehicle changes direction.","{""events"": {""e1"": ""DECELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0798,"In the middle of cutting its speed, a vehicle changes direction.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0810,"In the middle of gaining speed, a vehicle changes direction.","{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0837,A vehicle changes direction at the same time as it loses speed.,"{""events"": {""e1"": ""TURN"", ""e2"": ""DECELERATE""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0850,A vehicle builds up speed at the same time as it rounds a corner.,"{""events"": {""e1"": ""ACCELERATE"", ""e2"": ""TURN""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0856,A vehicle changes direction at the same time as it builds up speed.,"{""events"": {""e1"": ""TURN"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1
+t0862,A vehicle swings left at the same time as it builds up speed.,"{""events"": {""e1"": ""SWING_LEFT"", ""e2"": ""ACCELERATE""}, ""relation"": {""op"": ""WHILE"", ""args"": [""e1"", ""e2""]}}",3.1

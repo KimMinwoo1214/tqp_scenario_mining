@@ -1,0 +1,157 @@
+{
+  "balanced": {
+    "examples_THEN": 3,
+    "examples_THEN_rev_args": 2,
+    "examples_slots": "mention order in every example",
+    "n_plans": 610,
+    "n_direction_correct": 427,
+    "rev_args_when_needed": {
+      "share": 0.43283582089552236,
+      "ci_low": 0.15381355932203394,
+      "ci_high": 0.7037037037037037,
+      "k": 29,
+      "n": 67
+    },
+    "rev_args_when_not_needed": {
+      "share": 0.26703499079189685,
+      "ci_low": 0.18181818181818182,
+      "ci_high": 0.3574248756110335,
+      "k": 145,
+      "n": 543
+    },
+    "incongruent_slots_temporal": {
+      "share": 0.7208333333333333,
+      "ci_low": 0.5697662837023997,
+      "ci_high": 0.8547008547008547,
+      "k": 173,
+      "n": 240
+    },
+    "unneeded_reversals": 145,
+    "missing_reversals": 38,
+    "crosstab": [
+      {
+        "order_type": "congruent",
+        "slots_temporal": true,
+        "rev_args": false,
+        "n": 269
+      },
+      {
+        "order_type": "congruent",
+        "slots_temporal": true,
+        "rev_args": true,
+        "n": 101
+      },
+      {
+        "order_type": "incongruent",
+        "slots_temporal": false,
+        "rev_args": false,
+        "n": 38
+      },
+      {
+        "order_type": "incongruent",
+        "slots_temporal": false,
+        "rev_args": true,
+        "n": 29
+      },
+      {
+        "order_type": "incongruent",
+        "slots_temporal": true,
+        "rev_args": false,
+        "n": 129
+      },
+      {
+        "order_type": "incongruent",
+        "slots_temporal": true,
+        "rev_args": true,
+        "n": 44
+      }
+    ]
+  },
+  "counterbalanced": {
+    "examples_THEN": 4,
+    "examples_THEN_rev_args": 2,
+    "examples_slots": "mention order in every example",
+    "n_plans": 453,
+    "n_direction_correct": 258,
+    "rev_args_when_needed": {
+      "share": 0.16666666666666666,
+      "ci_low": 0.019230769230769232,
+      "ci_high": 0.4,
+      "k": 9,
+      "n": 54
+    },
+    "rev_args_when_not_needed": {
+      "share": 0.37593984962406013,
+      "ci_low": 0.2625290871121718,
+      "ci_high": 0.49363948207556285,
+      "k": 150,
+      "n": 399
+    },
+    "incongruent_slots_temporal": {
+      "share": 0.7976190476190477,
+      "ci_low": 0.644437627811861,
+      "ci_high": 0.9214320728291315,
+      "k": 134,
+      "n": 168
+    },
+    "unneeded_reversals": 150,
+    "missing_reversals": 45,
+    "crosstab": [
+      {
+        "order_type": "congruent",
+        "slots_temporal": false,
+        "rev_args": false,
+        "n": 19
+      },
+      {
+        "order_type": "congruent",
+        "slots_temporal": false,
+        "rev_args": true,
+        "n": 1
+      },
+      {
+        "order_type": "congruent",
+        "slots_temporal": true,
+        "rev_args": false,
+        "n": 164
+      },
+      {
+        "order_type": "congruent",
+        "slots_temporal": true,
+        "rev_args": true,
+        "n": 101
+      },
+      {
+        "order_type": "incongruent",
+        "slots_temporal": false,
+        "rev_args": false,
+        "n": 26
+      },
+      {
+        "order_type": "incongruent",
+        "slots_temporal": false,
+        "rev_args": true,
+        "n": 8
+      },
+      {
+        "order_type": "incongruent",
+        "slots_temporal": true,
+        "rev_args": false,
+        "n": 85
+      },
+      {
+        "order_type": "incongruent",
+        "slots_temporal": true,
+        "rev_args": true,
+        "n": 49
+      }
+    ]
+  },
+  "H2_example_conditions_only": {
+    "wald_chi2": 0.3157223860252501,
+    "df": 1,
+    "p_value": 0.5741897462851506,
+    "n_obs": 3656,
+    "n_clusters": 107
+  }
+}

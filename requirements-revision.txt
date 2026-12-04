@@ -1,0 +1,9 @@
+# Pinned versions recorded by notebooks/main/TQP_argsfree_v1.ipynb (Colab T4, 2026-12-04; Python 3.13.16, CUDA 13.0).
+# On this image the original P prompt reproduced 191 of 192 stored main-run outputs.
+# The main run (2026-11-17) used the Colab default image of that date; its versions were not recorded.
+torch==2.14.1
+transformers==5.24.0
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+statsmodels==0.15.0

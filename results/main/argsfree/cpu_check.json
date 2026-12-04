@@ -1,0 +1,12 @@
+{
+  "balanced": {
+    "n": 96,
+    "identical_output": 1.0,
+    "same_correctness": 1.0
+  },
+  "counterbalanced": {
+    "n": 96,
+    "identical_output": 0.9895833333333334,
+    "same_correctness": 0.9895833333333334
+  }
+}
