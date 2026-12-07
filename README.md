@@ -22,6 +22,7 @@ src/                 Experiment package (frozen for the main run)
   tqp_eval.py          Development set (288), held-out templates (864), free-form loader, leakage check
   tqp_run.py           Resumable generation, scoring, retrieval on real logs
   tqp_stats.py         Relation-balanced accuracy, cluster bootstrap, sign-flip permutation, Holm, GEE
+  tqp_argsfree.py      Revision (Dec 4): args-reanalysis, args-free TQP variant (P_AF), H2 refit
 tests/               Engine unit tests (pilot)
 data/                dev_set_288.csv, eval_templates_864.csv, eval_freeform_50.csv, freeform.csv (source)
 notebooks/
@@ -33,11 +34,13 @@ notebooks/
   main/              Main run (HW2)
     TQP_main_v1.ipynb                   Generation, scoring, H1/H2/H3/H3b, retrieval, manual-check sheets
     TQP_shuffle_v1.ipynb                Exploratory example-order sensitivity
+    TQP_argsfree_v1.ipynb               Revision: args-free TQP on Colab T4, reproduction check, versions
 results/
   pilot/             Pilot reports and summaries (10/14 to 10/17)
   main/              report_main.json (all statistics), scored_all.csv (per sentence x method x condition),
                      retrieval.csv, manifest.json (data/prompt hashes), train_log_ids.json,
-                     shuffle/, manual_checks/ (detector precision 80 events, B2 inspection 40 programs)
+                     shuffle/, manual_checks/ (detector precision 80 events, B2 inspection 40 programs),
+                     argsfree/ (revision: raw P_AF outputs, scores, reanalysis, reproduction check, versions)
 figures/             Accuracy, accuracy by relation, error-type shares
 ```
 
@@ -51,6 +54,7 @@ figures/             Accuracy, accuracy by relation, error-type shares
 | v0.3 / v0.4 | Oct 15-16 | Detector v0.4 (jitter filter, guarded gap closing), 288-sentence development set, P vs. B2, prompt variants |
 | v0.5 checks | Oct 17 | Probe set v0.5 (5 interpretation + 8 implementation probes) |
 | Main run v1.0 | Nov 17-18 | Held-out evaluation set (914 sentences), three prompt conditions, prespecified statistics, 150 random AV2 train logs, manual checks, example-order sensitivity |
+| Review revision | Dec 4 | H3 split shown to hold by construction; `args` reanalysis; args-free ablation (P_AF); H2 refit on example conditions; pinned versions |
 
 ## Main results (evaluation set, 914 sentences, 107 clusters)
 
@@ -62,13 +66,41 @@ Relation-balanced interpretation accuracy, `D = P - B2` with 95% cluster-bootstr
 | Balanced | 0.599 | 0.456 | +0.144 [0.049, 0.238] | 0.078 |
 | Counterbalanced | 0.431 | 0.333 | +0.099 [0.043, 0.150] | 0.198 |
 
-- Method x condition interaction (logistic GEE): Wald chi^2 = 9.10, df = 2, p = 0.011.
-- In incongruent sentences, every P direction error with correct event types was an `args` error or a double reversal.
+- Method x condition interaction (logistic GEE): Wald chi^2 = 9.10, df = 2, p = 0.011. It comes from the zero-shot floor
+  (890/914 zero-shot plans put words in `args`); refit on Balanced and Counterbalanced only: chi^2 = 0.32, df = 1, p = 0.57.
+- P is ahead on WHILE queries; B2 is ahead on THEN queries (87% of the set) and in unweighted accuracy in Counterbalanced.
 - Interpretation errors change the retrieved (log, track) set almost completely (Jaccard about 0.01 to 0.02).
+  The Jaccard of 1.000 for interpretation-correct TQPs holds by construction (same triple, executor, and intervals).
 - Detector precision on 80 sampled events: 80/80. Probe scoring agreed with manual inspection on 39/40 B2 programs.
 - Shuffling the example order alone moves D between about -0.01 and +0.21 (exploratory).
 
 See `results/main/report_main.json` for all numbers.
+
+## Revision: where TQP's direction errors come from (Dec 4, exploratory)
+
+The prespecified H3 found every P direction error with correct types on incongruent sentences to be an `args` error
+or a double reversal (157/157). This holds by construction (two slot orders x two `args` orders), so it is not evidence.
+It is replaced by:
+
+- **`args` reanalysis (post hoc, stored outputs).** `args` order barely depends on whether a reversal is needed:
+  reversed in 43% [15, 70] of plans that need it vs. 27% [18, 36] that do not (Balanced); 17% vs. 38% (Counterbalanced).
+  Unneeded reversals are 145/183 and 150/195 of P's direction errors.
+- **Args-free ablation (P_AF).** Slots `first`/`second` in temporal order, no `args`; same model, examples, queries, Colab T4.
+
+| Condition | Method | Direction error given a THEN reading | THEN read as WHILE | Acc_bal |
+|---|---|---|---|---|
+| Balanced | P | 0.30 [0.22, 0.39] | 0.07 | 0.599 |
+| Balanced | P_AF | 0.05 [0.01, 0.11] | 0.54 | 0.450 |
+| Counterbalanced | P | 0.43 [0.32, 0.54] | 0.13 | 0.431 |
+| Counterbalanced | P_AF | 0.10 [0.02, 0.22] | 0.53 | 0.414 |
+
+Removing `args` removes most direction errors, but P_AF reads most THEN sentences as WHILE, so accuracy does not improve
+(P_AF - P: -0.149 [-0.202, -0.097] Balanced, -0.018 [-0.069, 0.033] Counterbalanced). P_AF also changes slot names,
+rule wording, and field order, so the cause of the relation shift is open.
+
+Reproduce: copy `src/tqp_argsfree.py` to `MyDrive/NLP/tqp_repo/`, run `notebooks/main/TQP_argsfree_v1.ipynb` on a T4
+(about 10 min); it writes to `main_v1/argsfree/` and records `versions.json`. Offline: `python src/tqp_argsfree.py reanalyze`
+and `python src/tqp_argsfree.py score` (reads `results/main/`). Pinned versions: `requirements-revision.txt`.
 
 ## Reproducing the main run
 
