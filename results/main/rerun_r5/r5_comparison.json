@@ -1,0 +1,94 @@
+{
+  "eval_total": 5484,
+  "eval_raw_exact": 5484,
+  "eval_raw_exact_rate": 1.0,
+  "eval_interp_exact": 5484,
+  "eval_interp_exact_rate": 1.0,
+  "by_cell": [
+    {
+      "condition": "balanced",
+      "method": "B2",
+      "n": 914,
+      "raw_exact": 914,
+      "interp_exact": 914
+    },
+    {
+      "condition": "balanced",
+      "method": "P",
+      "n": 914,
+      "raw_exact": 914,
+      "interp_exact": 914
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "B2",
+      "n": 914,
+      "raw_exact": 914,
+      "interp_exact": 914
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "P",
+      "n": 914,
+      "raw_exact": 914,
+      "interp_exact": 914
+    },
+    {
+      "condition": "zero_shot",
+      "method": "B2",
+      "n": 914,
+      "raw_exact": 914,
+      "interp_exact": 914
+    },
+    {
+      "condition": "zero_shot",
+      "method": "P",
+      "n": 914,
+      "raw_exact": 914,
+      "interp_exact": 914
+    }
+  ],
+  "H1_diff": [
+    {
+      "condition": "zero_shot",
+      "P_orig": 0.25,
+      "P_r5": 0.25,
+      "B2_orig": 1.35,
+      "B2_r5": 1.35,
+      "D_orig": -1.1,
+      "D_r5": -1.1,
+      "pHolm_orig": 0.078,
+      "pHolm_r5": 0.078
+    },
+    {
+      "condition": "balanced",
+      "P_orig": 59.92,
+      "P_r5": 59.92,
+      "B2_orig": 45.55,
+      "B2_r5": 45.55,
+      "D_orig": 14.36,
+      "D_r5": 14.36,
+      "pHolm_orig": 0.078,
+      "pHolm_r5": 0.078
+    },
+    {
+      "condition": "counterbalanced",
+      "P_orig": 43.14,
+      "P_r5": 43.14,
+      "B2_orig": 33.27,
+      "B2_r5": 33.27,
+      "D_orig": 9.87,
+      "D_r5": 9.87,
+      "pHolm_orig": 0.1979,
+      "pHolm_r5": 0.1979
+    }
+  ],
+  "H2_orig": {
+    "wald_chi2": 9.10066179689533,
+    "p_value": 0.010563708290783656
+  },
+  "H2_r5": {
+    "wald_chi2": 9.10066179689533,
+    "p_value": 0.010563708290783656
+  }
+}

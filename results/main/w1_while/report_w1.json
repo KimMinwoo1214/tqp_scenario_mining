@@ -1,0 +1,513 @@
+{
+  "data": {
+    "n": 288,
+    "clusters": 32,
+    "leakage_hits": 0,
+    "sha256": "2df98cc93906689893bdd9cad0910a4ff89d1db9c56d39e42e550a446b35e54e",
+    "while_clusters_total": 46
+  },
+  "H1_main_recomputed": {
+    "zero_shot": {
+      "acc_a": 0.0025284450063211127,
+      "acc_b": 0.013546709424110678,
+      "D": -0.011018264417789565,
+      "ci_low": -0.022386944524586283,
+      "ci_high": -0.0018702659602550292,
+      "p_perm": 0.036096390360963904,
+      "n_sentences": 914,
+      "n_clusters": 107,
+      "n_clusters_by_relation": {
+        "THEN": 93,
+        "WHILE": 14
+      },
+      "p_holm": 0.077992200779922,
+      "H1": "inconclusive"
+    },
+    "balanced": {
+      "acc_a": 0.5991797971077055,
+      "acc_b": 0.4555415086388538,
+      "D": 0.14363828846885174,
+      "ci_low": 0.04883327705070539,
+      "ci_high": 0.23809638278388276,
+      "p_perm": 0.025997400259974,
+      "n_sentences": 914,
+      "n_clusters": 107,
+      "n_clusters_by_relation": {
+        "THEN": 93,
+        "WHILE": 14
+      },
+      "p_holm": 0.077992200779922,
+      "H1": "inconclusive"
+    },
+    "counterbalanced": {
+      "acc_a": 0.43137738583454105,
+      "acc_b": 0.33267552650242055,
+      "D": 0.0987018593321205,
+      "ci_low": 0.04250411241303487,
+      "ci_high": 0.15026333812752551,
+      "p_perm": 0.19788021197880212,
+      "n_sentences": 914,
+      "n_clusters": 107,
+      "n_clusters_by_relation": {
+        "THEN": 93,
+        "WHILE": 14
+      },
+      "p_holm": 0.19788021197880212,
+      "H1": "inconclusive"
+    }
+  },
+  "H1_augmented": {
+    "zero_shot": {
+      "acc_a": 0.0025284450063211127,
+      "acc_b": 0.016780938846696875,
+      "D": -0.014252493840375762,
+      "ci_low": -0.02376376239302131,
+      "ci_high": -0.005296429156847115,
+      "p_perm": 0.004199580041995801,
+      "n_sentences": 1202,
+      "n_clusters": 139,
+      "n_clusters_by_relation": {
+        "THEN": 93,
+        "WHILE": 46
+      },
+      "p_holm": 0.008399160083991601,
+      "H1": "B2 significantly ahead"
+    },
+    "balanced": {
+      "acc_a": 0.6093275628189393,
+      "acc_b": 0.4543249636266883,
+      "D": 0.155002599192251,
+      "ci_low": 0.09643796481845882,
+      "ci_high": 0.2149483640817445,
+      "p_perm": 0.00029997000299970003,
+      "n_sentences": 1202,
+      "n_clusters": 139,
+      "n_clusters_by_relation": {
+        "THEN": 93,
+        "WHILE": 46
+      },
+      "p_holm": 0.0008999100089991002,
+      "H1": "supported"
+    },
+    "counterbalanced": {
+      "acc_a": 0.43680733064493804,
+      "acc_b": 0.3277796746241937,
+      "D": 0.10902765602074432,
+      "ci_low": 0.06391051123377406,
+      "ci_high": 0.1524809075480847,
+      "p_perm": 0.0245975402459754,
+      "n_sentences": 1202,
+      "n_clusters": 139,
+      "n_clusters_by_relation": {
+        "THEN": 93,
+        "WHILE": 46
+      },
+      "p_holm": 0.0245975402459754,
+      "H1": "supported"
+    }
+  },
+  "by_relation": {
+    "P/zero_shot": {
+      "main_914": {
+        "THEN": 0.0050568900126422255,
+        "WHILE": 0.0,
+        "unweighted": 0.00437636761487965,
+        "valid": 0.00437636761487965,
+        "n": 914
+      },
+      "new_while_288": {
+        "THEN": NaN,
+        "WHILE": 0.0,
+        "unweighted": 0.0,
+        "valid": 0.0,
+        "n": 288
+      }
+    },
+    "B2/zero_shot": {
+      "main_914": {
+        "THEN": 0.018963337547408345,
+        "WHILE": 0.008130081300813009,
+        "unweighted": 0.0175054704595186,
+        "valid": 0.37527352297593,
+        "n": 914
+      },
+      "new_while_288": {
+        "THEN": NaN,
+        "WHILE": 0.017361111111111112,
+        "unweighted": 0.017361111111111112,
+        "valid": 0.3229166666666667,
+        "n": 288
+      }
+    },
+    "P/balanced": {
+      "main_914": {
+        "THEN": 0.5398230088495575,
+        "WHILE": 0.6585365853658537,
+        "unweighted": 0.5557986870897156,
+        "valid": 0.8336980306345733,
+        "n": 914
+      },
+      "new_while_288": {
+        "THEN": NaN,
+        "WHILE": 0.6875,
+        "unweighted": 0.6875,
+        "valid": 0.6944444444444444,
+        "n": 288
+      }
+    },
+    "B2/balanced": {
+      "main_914": {
+        "THEN": 0.5777496839443742,
+        "WHILE": 0.3333333333333333,
+        "unweighted": 0.5448577680525164,
+        "valid": 0.9989059080962801,
+        "n": 914
+      },
+      "new_while_288": {
+        "THEN": NaN,
+        "WHILE": 0.3298611111111111,
+        "unweighted": 0.3298611111111111,
+        "valid": 1.0,
+        "n": 288
+      }
+    },
+    "P/counterbalanced": {
+      "main_914": {
+        "THEN": 0.32616940581542353,
+        "WHILE": 0.5365853658536586,
+        "unweighted": 0.3544857768052516,
+        "valid": 0.8326039387308534,
+        "n": 914
+      },
+      "new_while_288": {
+        "THEN": NaN,
+        "WHILE": 0.5520833333333334,
+        "unweighted": 0.5520833333333334,
+        "valid": 0.6666666666666666,
+        "n": 288
+      }
+    },
+    "B2/counterbalanced": {
+      "main_914": {
+        "THEN": 0.640960809102402,
+        "WHILE": 0.024390243902439025,
+        "unweighted": 0.5579868708971554,
+        "valid": 1.0,
+        "n": 914
+      },
+      "new_while_288": {
+        "THEN": NaN,
+        "WHILE": 0.010416666666666666,
+        "unweighted": 0.010416666666666666,
+        "valid": 1.0,
+        "n": 288
+      }
+    }
+  },
+  "new_while_by_connective": [
+    {
+      "condition": "balanced",
+      "method": "B2",
+      "connective": "and ... simultaneously",
+      "interp_correct": 0.2778
+    },
+    {
+      "condition": "balanced",
+      "method": "B2",
+      "connective": "in the course of",
+      "interp_correct": 0.3194
+    },
+    {
+      "condition": "balanced",
+      "method": "B2",
+      "connective": "in the process",
+      "interp_correct": 0.3333
+    },
+    {
+      "condition": "balanced",
+      "method": "B2",
+      "connective": "midway through",
+      "interp_correct": 0.3472
+    },
+    {
+      "condition": "balanced",
+      "method": "B2",
+      "connective": "simultaneously with",
+      "interp_correct": 0.3472
+    },
+    {
+      "condition": "balanced",
+      "method": "P",
+      "connective": "and ... simultaneously",
+      "interp_correct": 0.6667
+    },
+    {
+      "condition": "balanced",
+      "method": "P",
+      "connective": "in the course of",
+      "interp_correct": 0.6806
+    },
+    {
+      "condition": "balanced",
+      "method": "P",
+      "connective": "in the process",
+      "interp_correct": 0.7778
+    },
+    {
+      "condition": "balanced",
+      "method": "P",
+      "connective": "midway through",
+      "interp_correct": 0.6806
+    },
+    {
+      "condition": "balanced",
+      "method": "P",
+      "connective": "simultaneously with",
+      "interp_correct": 0.6667
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "B2",
+      "connective": "and ... simultaneously",
+      "interp_correct": 0.0
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "B2",
+      "connective": "in the course of",
+      "interp_correct": 0.0417
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "B2",
+      "connective": "in the process",
+      "interp_correct": 0.0
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "B2",
+      "connective": "midway through",
+      "interp_correct": 0.0
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "B2",
+      "connective": "simultaneously with",
+      "interp_correct": 0.0
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "P",
+      "connective": "and ... simultaneously",
+      "interp_correct": 0.5278
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "P",
+      "connective": "in the course of",
+      "interp_correct": 0.5694
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "P",
+      "connective": "in the process",
+      "interp_correct": 0.6389
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "P",
+      "connective": "midway through",
+      "interp_correct": 0.5
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "P",
+      "connective": "simultaneously with",
+      "interp_correct": 0.5556
+    },
+    {
+      "condition": "zero_shot",
+      "method": "B2",
+      "connective": "and ... simultaneously",
+      "interp_correct": 0.0
+    },
+    {
+      "condition": "zero_shot",
+      "method": "B2",
+      "connective": "in the course of",
+      "interp_correct": 0.0
+    },
+    {
+      "condition": "zero_shot",
+      "method": "B2",
+      "connective": "in the process",
+      "interp_correct": 0.0
+    },
+    {
+      "condition": "zero_shot",
+      "method": "B2",
+      "connective": "midway through",
+      "interp_correct": 0.0278
+    },
+    {
+      "condition": "zero_shot",
+      "method": "B2",
+      "connective": "simultaneously with",
+      "interp_correct": 0.0417
+    },
+    {
+      "condition": "zero_shot",
+      "method": "P",
+      "connective": "and ... simultaneously",
+      "interp_correct": 0.0
+    },
+    {
+      "condition": "zero_shot",
+      "method": "P",
+      "connective": "in the course of",
+      "interp_correct": 0.0
+    },
+    {
+      "condition": "zero_shot",
+      "method": "P",
+      "connective": "in the process",
+      "interp_correct": 0.0
+    },
+    {
+      "condition": "zero_shot",
+      "method": "P",
+      "connective": "midway through",
+      "interp_correct": 0.0
+    },
+    {
+      "condition": "zero_shot",
+      "method": "P",
+      "connective": "simultaneously with",
+      "interp_correct": 0.0
+    }
+  ],
+  "new_while_error_types": [
+    {
+      "condition": "balanced",
+      "method": "B2",
+      "error_type": "unclassified",
+      "n": 127
+    },
+    {
+      "condition": "balanced",
+      "method": "B2",
+      "error_type": "correct",
+      "n": 95
+    },
+    {
+      "condition": "balanced",
+      "method": "B2",
+      "error_type": "relation_type",
+      "n": 66
+    },
+    {
+      "condition": "balanced",
+      "method": "P",
+      "error_type": "correct",
+      "n": 198
+    },
+    {
+      "condition": "balanced",
+      "method": "P",
+      "error_type": "invalid",
+      "n": 88
+    },
+    {
+      "condition": "balanced",
+      "method": "P",
+      "error_type": "relation_type",
+      "n": 2
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "B2",
+      "error_type": "relation_type",
+      "n": 159
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "B2",
+      "error_type": "unclassified",
+      "n": 126
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "B2",
+      "error_type": "correct",
+      "n": 3
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "P",
+      "error_type": "correct",
+      "n": 159
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "P",
+      "error_type": "invalid",
+      "n": 96
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "P",
+      "error_type": "unclassified",
+      "n": 32
+    },
+    {
+      "condition": "counterbalanced",
+      "method": "P",
+      "error_type": "relation_type",
+      "n": 1
+    },
+    {
+      "condition": "zero_shot",
+      "method": "B2",
+      "error_type": "invalid",
+      "n": 195
+    },
+    {
+      "condition": "zero_shot",
+      "method": "B2",
+      "error_type": "unclassified",
+      "n": 81
+    },
+    {
+      "condition": "zero_shot",
+      "method": "B2",
+      "error_type": "correct",
+      "n": 5
+    },
+    {
+      "condition": "zero_shot",
+      "method": "B2",
+      "error_type": "relation_type",
+      "n": 5
+    },
+    {
+      "condition": "zero_shot",
+      "method": "B2",
+      "error_type": "event_types",
+      "n": 2
+    },
+    {
+      "condition": "zero_shot",
+      "method": "P",
+      "error_type": "invalid",
+      "n": 288
+    }
+  ],
+  "invented_types": {
+    "P/zero_shot": 5,
+    "B2/zero_shot": 9,
+    "P/balanced": 88,
+    "B2/balanced": 90,
+    "P/counterbalanced": 90,
+    "B2/counterbalanced": 95
+  }
+}

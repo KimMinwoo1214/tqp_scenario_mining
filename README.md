@@ -23,6 +23,7 @@ src/                 Experiment package (frozen for the main run)
   tqp_run.py           Resumable generation, scoring, retrieval on real logs
   tqp_stats.py         Relation-balanced accuracy, cluster bootstrap, sign-flip permutation, Holm, GEE
   tqp_argsfree.py      Revision (Dec 4): args-reanalysis, args-free TQP variant (P_AF), H2 refit
+  tqp_w12.py           Revision (Dec 8): W1 WHILE templates and H1 rerun, W2 example orders and order-averaged D
 tests/               Engine unit tests (pilot)
 data/                dev_set_288.csv, eval_templates_864.csv, eval_freeform_50.csv, freeform.csv (source)
 notebooks/
@@ -35,12 +36,15 @@ notebooks/
     TQP_main_v1.ipynb                   Generation, scoring, H1/H2/H3/H3b, retrieval, manual-check sheets
     TQP_shuffle_v1.ipynb                Exploratory example-order sensitivity
     TQP_argsfree_v1.ipynb               Revision: args-free TQP on Colab T4, reproduction check, versions
+    TQP_w1_while_v1.ipynb               Revision W1: 288 new WHILE queries, H1 rerun
+    TQP_w2_orders_v1.ipynb              Revision W2: eight example orders, order-averaged D
 results/
   pilot/             Pilot reports and summaries (10/14 to 10/17)
   main/              report_main.json (all statistics), scored_all.csv (per sentence x method x condition),
                      retrieval.csv, manifest.json (data/prompt hashes), train_log_ids.json,
                      shuffle/, manual_checks/ (detector precision 80 events, B2 inspection 40 programs),
-                     argsfree/ (revision: raw P_AF outputs, scores, reanalysis, reproduction check, versions)
+                     argsfree/ (revision: raw P_AF outputs, scores, reanalysis, reproduction check, versions),
+                     w1_while/, w2_orders/ (revision W1/W2: reports, per-query scores, per-order table, versions)
 figures/             Accuracy, accuracy by relation, error-type shares
 ```
 
@@ -55,6 +59,8 @@ figures/             Accuracy, accuracy by relation, error-type shares
 | v0.5 checks | Oct 17 | Probe set v0.5 (5 interpretation + 8 implementation probes) |
 | Main run v1.0 | Nov 17-18 | Held-out evaluation set (914 sentences), three prompt conditions, prespecified statistics, 150 random AV2 train logs, manual checks, example-order sensitivity |
 | Review revision | Dec 4 | H3 split shown to hold by construction; `args` reanalysis; args-free ablation (P_AF); H2 refit on example conditions; pinned versions |
+| Plan items W1, W2 | Dec 8 | 288 new WHILE queries (46 WHILE clusters) with the H1 rerun; D averaged over eight example orders |
+| Plan items W4, R5 | Dec 8 | Restricted-label rerun of the swings-left queries (constrained decoding for P); full rerun of the main notebook (identical outputs) |
 
 ## Main results (evaluation set, 914 sentences, 107 clusters)
 
@@ -71,8 +77,8 @@ Relation-balanced interpretation accuracy, `D = P - B2` with 95% cluster-bootstr
 - P is ahead on WHILE queries; B2 is ahead on THEN queries (87% of the set) and in unweighted accuracy in Counterbalanced.
 - Interpretation errors change the retrieved (log, track) set almost completely (Jaccard about 0.01 to 0.02).
   The Jaccard of 1.000 for interpretation-correct TQPs holds by construction (same triple, executor, and intervals).
-- Detector precision on 80 sampled events: 80/80. Probe scoring agreed with manual inspection on 39/40 B2 programs.
-- Shuffling the example order alone moves D between about -0.01 and +0.21 (exploratory).
+- Detector precision on 80 sampled events: 80/80 (author), 76/80 (second annotator; four STOP events disputed). Probe scoring agreed with manual inspection on 39/40 B2 programs; the two annotators agreed on all 40.
+- Over eight example orders, D averages +0.023 (Balanced, not significant) and +0.131 (Counterbalanced, Holm p = 0.042); see the W1/W2 section below.
 
 See `results/main/report_main.json` for all numbers.
 
@@ -101,6 +107,50 @@ rule wording, and field order, so the cause of the relation shift is open.
 Reproduce: copy `src/tqp_argsfree.py` to `MyDrive/NLP/tqp_repo/`, run `notebooks/main/TQP_argsfree_v1.ipynb` on a T4
 (about 10 min); it writes to `main_v1/argsfree/` and records `versions.json`. Offline: `python src/tqp_argsfree.py reanalyze`
 and `python src/tqp_argsfree.py score` (reads `results/main/`). Pinned versions: `requirements-revision.txt`.
+
+## Revision: HW2 Revision Plan items W1 and W2
+
+`src/tqp_w12.py` (offline check: `python src/tqp_w12.py selftest`).
+
+- **W1, more WHILE clusters** (`notebooks/main/TQP_w1_while_v1.ipynb`, about 20 min on a T4). Eight new WHILE templates with
+  connectives absent from the development set and the prompt examples (*in the course of*, *midway through*,
+  *simultaneously with*, each internal and fronted; *in the process*; *and ... simultaneously*) x 4 event pairs x 9 verb
+  combinations = 288 queries in 32 clusters (46 WHILE clusters with the main set). Both methods in all three conditions;
+  H1 is recomputed with the unchanged procedure on 914 + 288 queries. Output: `main_v1/w1_while/report_w1.json`.
+- **W2, eight example orders** (`notebooks/main/TQP_w2_orders_v1.ipynb`, about 2.5 h on a T4, resumable). Orders 0-2 are the
+  main run and the two earlier shuffles (the seeded permutation sequence is extended, so they are reproduced exactly);
+  orders 3-7 are new. D is averaged over the eight orders with a cluster bootstrap that resamples clusters jointly across
+  orders. Output: `main_v1/w2_orders/report_w2.json`, `w2_per_order.csv`.
+
+Results (Colab T4, Dec 8; recomputed on CPU with identical values; `results/main/w1_while/`, `results/main/w2_orders/`):
+
+| Test | Condition | P | B2 | D [95% CI] | Holm p |
+|---|---|---|---|---|---|
+| W1 (1,202 queries, 46 WHILE clusters) | Balanced | 0.609 | 0.454 | +0.155 [0.096, 0.215] | 0.001 |
+| | Counterbalanced | 0.437 | 0.328 | +0.109 [0.064, 0.152] | 0.025 |
+| W2 (mean over 8 orders, 914 queries) | Balanced | 0.484 | 0.462 | +0.023 [-0.037, 0.081] | 0.714 |
+| | Counterbalanced | 0.566 | 0.435 | +0.131 [0.084, 0.176] | 0.042 |
+
+- W1: H1 is supported in both example conditions (zero-shot: B2 ahead at floor, -0.014, Holm p = 0.008). The 96 new
+  queries with *swings left* fail in both formats; on the other 192, P reaches 0.990 / 0.797 and B2 0.495 / 0.016.
+- W2: per-order D ranges from -0.134 to +0.224 (Balanced) and from -0.010 to +0.237 (Counterbalanced). P is more
+  accurate on WHILE in all 16 order-condition pairs and B2 on THEN in 14. Orders 1-2 reproduce `TQP_shuffle_v1` exactly.
+
+The notebooks look for `tqp_w12.py` in `MyDrive/2020063063_HW3_code/tqp_scenario_mining/src/`,
+`MyDrive/tqp_scenario_mining/src/`, or `MyDrive/NLP/tqp_repo/`, and read the main-run results from
+`MyDrive/NLP/AV2_TQP_TEG_Results/main_v1/`.
+
+## Revision: W4 (restricted labels) and R5 (full rerun), Dec 8
+
+- **W4** (`src/tqp_w4_labels.py`, `notebooks/main/TQP_w4_labels_v1.ipynb`, output `results/main/w4_labels/`). The 273
+  *swings/swung/swinging left* queries (177 main + 96 W1), Balanced and Counterbalanced. A closed-set rule in the prompt
+  leaves most labels invented (main 177: P 80.8% / 82.5%, B2 94.4% / 80.8%). Constraining P's decoding (original prompt)
+  to the 64 well-formed TQP strings gives 0/273 invented types (by construction) and raises relation-balanced accuracy on
+  the 177 main queries from 0.066 to 0.710 (Balanced) and from 0.022 to 0.543 (Counterbalanced); W1 queries 1.000 / 0.771.
+  B2 programs cannot be constrained this way.
+- **R5** (`notebooks/main/TQP_main_v1_rerun_r5.ipynb`, `requirements-r5.txt`, output `results/main/rerun_r5/`). The main
+  notebook rerun end to end on a fresh Colab T4 reproduced all 5,484 evaluation outputs (and 1,728 development outputs)
+  exactly; `report_main.json`, `scored_all.csv`, and `retrieval.csv` are identical to the Nov 17 run.
 
 ## Reproducing the main run
 
