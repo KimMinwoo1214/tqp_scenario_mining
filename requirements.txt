@@ -1,12 +1,14 @@
-# Colab default image covers torch, transformers, pandas, numpy, scipy, matplotlib, pyarrow
-torch
-transformers
-accelerate
-pandas
-numpy
-scipy
+# Pinned core packages matching the verified Colab T4 R5 rerun (2026-12-08; Python 3.13.16, CUDA 13.0).
+# Full environment freeze: requirements-r5.txt
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+transformers==5.24.1
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+statsmodels==0.15.0
+accelerate==1.16.0
+boto3==1.44.20
+openpyxl==3.1.5
 matplotlib
 pyarrow
-statsmodels
-boto3
-openpyxl

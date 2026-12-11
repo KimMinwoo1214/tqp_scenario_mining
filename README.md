@@ -155,8 +155,9 @@ The notebooks look for `tqp_w12.py` in `MyDrive/2020063063_HW3_code/tqp_scenario
 ## Reproducing the main run
 
 1. Copy `src/*.py` and `data/freeform.csv` into Google Drive as `MyDrive/NLP/tqp_repo/` (with `freeform.csv` under `data/`), and put the notebooks there as well.
-2. Open `notebooks/main/TQP_main_v1.ipynb` in Google Colab with a T4 GPU and run all cells.
-   - Results are written to `MyDrive/NLP/AV2_TQP_TEG_Results/main_v1/`.
+2. Open `notebooks/main/TQP_main_v1.ipynb` (or `TQP_main_v1_rerun_r5.ipynb`) in Google Colab with a T4 GPU and run all cells.
+   - The first cell of every main/revision notebook verifies that the runtime is **Python 3.13** (`sys.version_info[:2] == (3, 13)`) and installs the exact pinned core package versions (`torch==2.14.1+cu130`, `transformers==5.24.1`, `numpy==2.4.6`, `pandas==2.2.3`, `scipy==1.16.3`, `statsmodels==0.15.0`, `accelerate==1.16.0`, `boto3==1.44.20`, `openpyxl==3.1.5`; also listed in `requirements.txt`, with the full `pip freeze` in `requirements-r5.txt`).
+   - Results are written to `MyDrive/NLP/AV2_TQP_TEG_Results/main_v1/` (or `main_v1_rerun_r5/` for R5).
    - AV2 annotation files are downloaded from the public AV2 S3 bucket into `MyDrive/NLP/AV2_TEG_Pilot_Data/`.
    - Generation is cached per (split, method, condition), so an interrupted run resumes.
 3. Optional: `notebooks/main/TQP_shuffle_v1.ipynb`.
