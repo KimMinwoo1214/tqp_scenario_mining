@@ -58,7 +58,7 @@ figures/             Accuracy, accuracy by relation, error-type shares
 | v0.3 / v0.4 | Oct 15-16 | Detector v0.4 (jitter filter, guarded gap closing), 288-sentence development set, P vs. B2, prompt variants |
 | v0.5 checks | Oct 17 | Probe set v0.5 (5 interpretation + 8 implementation probes) |
 | Main run v1.0 | Nov 17-18 | Held-out evaluation set (914 sentences), three prompt conditions, prespecified statistics, 150 random AV2 train logs, manual checks, example-order sensitivity |
-| Review revision | Dec 4 | H3 split shown to hold by construction; `args` reanalysis; args-free ablation (P_AF); H2 refit on example conditions; pinned versions |
+| Review revision | Dec 4 | H3 split shown to hold by construction; `args` reanalysis; args-free ablation (P_AF); H2 refit on example conditions; package versions recorded |
 | Plan items W1, W2 | Dec 8 | 288 new WHILE queries (46 WHILE clusters) with the H1 rerun; D averaged over eight example orders |
 | Plan items W4, R5 | Dec 8 | Restricted-label rerun of the swings-left queries (constrained decoding for P); full rerun of the main notebook (identical outputs) |
 
@@ -106,7 +106,7 @@ rule wording, and field order, so the cause of the relation shift is open.
 
 Reproduce: copy `src/tqp_argsfree.py` to `MyDrive/NLP/tqp_repo/`, run `notebooks/main/TQP_argsfree_v1.ipynb` on a T4
 (about 10 min); it writes to `main_v1/argsfree/` and records `versions.json`. Offline: `python src/tqp_argsfree.py reanalyze`
-and `python src/tqp_argsfree.py score` (reads `results/main/`). Pinned versions: `requirements-revision.txt`.
+and `python src/tqp_argsfree.py score` (reads `results/main/`). Versions recorded for this run: `requirements-revision.txt` (current pins: `requirements.txt`).
 
 ## Revision: HW2 Revision Plan items W1 and W2
 
